@@ -55,13 +55,11 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #f5b342">NOUVEAUTÉS</p>
 <h2 id="nvTitle" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(25px, 3vw, 35.5px); line-height: 1.15; letter-spacing: -0.5px">La dernière version</h2>
 <p id="nvDate" style="margin: 0; font-size: 12.5px; color: #8e94a1"></p>
-<a href="https://github.com/lightingbird21/lightingbird/releases" style="font-size: 13px; margin-top: 6px">Toutes les versions →</a>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <ul id="nvList" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
 <li style="color: #8e94a1; font-size: 13.5px">Les nouveautés de la dernière version s'affichent ici.</li>
 </ul>
-<div id="nvOld" hidden style="border-top: 1px solid #3b3f48; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"></div>
 </div>
 </div>
 </section>
@@ -91,17 +89,9 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
         li.appendChild(el('span','flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: #f5b342'));
         li.appendChild(el('span','',l)); ul.appendChild(li);
       });
-      var old=all.slice(1,4); if(!old.length) return;
-      var box=document.getElementById('nvOld'); box.hidden=false;
-      box.appendChild(el('p','margin: 0 0 2px; font-family: JetBrains Mono, monospace; font-size: 11px; letter-spacing: 1.5px; color: #8e94a1','VERSIONS PRÉCÉDENTES'));
-      old.forEach(function(r){
-        var a=el('a','font-size: 13px; color: #b9bdc7'); a.href=r.html_url; a.textContent=nameOf(r)+' · '+dateFr(r.published_at||r.created_at); box.appendChild(a);
-      });
+      return;
     })
-    .catch(function(){
-      var ul=document.getElementById('nvList'); ul.textContent='';
-      var li=el('li','font-size: 13.5px; color: #8e94a1'); li.appendChild(document.createTextNode('Les nouveautés de chaque version sont sur ')); var a=el('a','', 'GitHub'); a.href='https://github.com/lightingbird21/lightingbird/releases'; li.appendChild(a); li.appendChild(document.createTextNode('.')); ul.appendChild(li);
-    });
+    .catch(function(){ var sec=document.getElementById('nouveautes'); if(sec) sec.hidden=true; var l=document.querySelector('a[href="#nouveautes"]'); if(l&&l.parentNode&&l.parentNode.tagName==='DIV') l.remove(); });
 })();
 </script>
 
