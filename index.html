@@ -23,10 +23,10 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19.5px; letter-spacing: 0.2px">Lighting<span style="color: #1f9fc4; font-weight: 400">Bird</span></span>
 </a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; flex: 1 1 auto; font-size: 12.5px">
+<a href="#nouveautes" style="color: #b9bdc7">Nouveautés</a>
 <a href="#fonctions" style="color: #b9bdc7">Fonctions</a>
 <a href="#bestiaire" style="color: #b9bdc7">Bestiaire</a>
 <a href="#apercu" style="color: #b9bdc7">Aperçu</a>
-<a href="#nouveautes" style="color: #b9bdc7">Nouveautés</a>
 <a href="#installer" style="color: #b9bdc7">Télécharger</a>
 <a href="#merci" style="color: #b9bdc7">Contact</a>
 </div>
@@ -34,7 +34,7 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
 </header>
 
 <section id="accueil" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<span style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border: 1px solid #474c57; border-radius: 999px; font-size: 14px; color: #d6d9e0; letter-spacing: 0.2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #f5b342; display: inline-block"></span>bêta 0.1 · gratuite</span>
+<a href="#nouveautes" style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border: 1px solid #474c57; border-radius: 999px; font-size: 14px; color: #d6d9e0; letter-spacing: 0.2px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #f5b342; display: inline-block"></span><span id="nvPill">bêta 0.1 · gratuite</span></a>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(42.5px, 7.1vw, 92.5px); line-height: 1; letter-spacing: -2px">Lighting<span style="color: #1f9fc4; font-weight: 400">Bird</span></h1>
 <p style="margin: 0; max-width: 680px; font-size: clamp(18px, 2vw, 23px); color: #d6d9e0">Console lumière en migration.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
@@ -48,6 +48,62 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
 </a>
 </div>
 </section>
+
+<section id="nouveautes" style="scroll-margin-top: 80px; max-width: 1200px; margin: 0 auto; padding: 8px 24px 40px">
+<div style="border: 1px solid #3b3f48; border-radius: 18px; background: #25282e; padding: clamp(24px, 4vw, 40px) clamp(24px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 56px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #f5b342">NOUVEAUTÉS</p>
+<h2 id="nvTitle" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(25px, 3vw, 35.5px); line-height: 1.15; letter-spacing: -0.5px">La dernière version</h2>
+<p id="nvDate" style="margin: 0; font-size: 12.5px; color: #8e94a1"></p>
+<a href="https://github.com/lightingbird21/lightingbird/releases" style="font-size: 13px; margin-top: 6px">Toutes les versions →</a>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<ul id="nvList" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="color: #8e94a1; font-size: 13.5px">Les nouveautés de la dernière version s'affichent ici.</li>
+</ul>
+<div id="nvOld" hidden style="border-top: 1px solid #3b3f48; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"></div>
+</div>
+</div>
+</section>
+<script>
+/* Nouveautés : lues sur GitHub (dernières releases de lightingbird21/lightingbird). Rien à retoucher ici : il suffit de publier une release avec quelques lignes de notes. */
+(function(){
+  var REPO='lightingbird21/lightingbird';
+  function el(t,css,txt){ var e=document.createElement(t); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; }
+  function clean(x){ return String(x||'').replace(/\*\*|__|`/g,'').replace(/^#+\s*/,'').trim(); }
+  function dateFr(d){ try{ return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }catch(_){ return ''; } }
+  function nameOf(r){ var n=clean(r.name||r.tag_name||''); return /^v?\d/i.test(n)?n.replace(/^v/i,'V'):n; }
+  fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=4',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(all){
+      all=(all||[]).filter(function(r){ return !r.draft; }); if(!all.length) return;
+      var last=all[0], nm=nameOf(last);
+      document.getElementById('nvTitle').textContent='Version '+nm.replace(/^V/,'');
+      document.getElementById('nvDate').textContent='Publiée le '+dateFr(last.published_at||last.created_at);
+      var pill=document.getElementById('nvPill'); if(pill) pill.textContent='Nouveau : version '+nm.replace(/^V/,'')+' ↓';
+      [].forEach.call(document.querySelectorAll('.lbVer'),function(s){ s.textContent='Bêta '+nm.replace(/^V/,''); });
+      var lines=String(last.body||'').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^#/.test(l); })
+        .map(function(l){ return clean(l.replace(/^[-*•]\s*/,'')); }).filter(Boolean).slice(0,10);
+      var ul=document.getElementById('nvList'); ul.textContent='';
+      if(!lines.length) lines=['Corrections et améliorations.'];
+      lines.forEach(function(l){
+        var li=el('li','display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #d6d9e0');
+        li.appendChild(el('span','flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: #f5b342'));
+        li.appendChild(el('span','',l)); ul.appendChild(li);
+      });
+      var old=all.slice(1,4); if(!old.length) return;
+      var box=document.getElementById('nvOld'); box.hidden=false;
+      box.appendChild(el('p','margin: 0 0 2px; font-family: JetBrains Mono, monospace; font-size: 11px; letter-spacing: 1.5px; color: #8e94a1','VERSIONS PRÉCÉDENTES'));
+      old.forEach(function(r){
+        var a=el('a','font-size: 13px; color: #b9bdc7'); a.href=r.html_url; a.textContent=nameOf(r)+' · '+dateFr(r.published_at||r.created_at); box.appendChild(a);
+      });
+    })
+    .catch(function(){
+      var ul=document.getElementById('nvList'); ul.textContent='';
+      var li=el('li','font-size: 13.5px; color: #8e94a1'); li.appendChild(document.createTextNode('Les nouveautés de chaque version sont sur ')); var a=el('a','', 'GitHub'); a.href='https://github.com/lightingbird21/lightingbird/releases'; li.appendChild(a); li.appendChild(document.createTextNode('.')); ul.appendChild(li);
+    });
+})();
+</script>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 96px">
 <div style="border: 1px solid #383c45; border-radius: 14px; overflow: hidden; background: #25282e; box-shadow: 0 40px 120px rgba(245,179,66,0.10), 0 20px 60px rgba(0,0,0,0.6)">
@@ -189,61 +245,6 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
 <div style="padding: 20px; border: 1px solid #33373f; border-radius: 12px; background: #25282e; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #ffd27a">REDKITE · BAT</b><span style="font-size: 12px; color: #8e94a1">milan · chauve-souris</span></div><p style="margin: 0; font-size: 12.5px; color: #a7acb7">Tous les faders à zéro, ou leur sortie coupée sans bouger les curseurs.</p></div>
 </div>
 </section>
-
-<section id="nouveautes" style="scroll-margin-top: 80px; max-width: 1200px; margin: 0 auto; padding: 96px 24px 0">
-<div style="border: 1px solid #3b3f48; border-radius: 18px; background: #25282e; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 32px 56px">
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #f5b342">NOUVEAUTÉS</p>
-<h2 id="nvTitle" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(25px, 3vw, 35.5px); line-height: 1.15; letter-spacing: -0.5px">La dernière version</h2>
-<p id="nvDate" style="margin: 0; font-size: 12.5px; color: #8e94a1"></p>
-<a href="https://github.com/lightingbird21/lightingbird/releases" style="font-size: 13px; margin-top: 6px">Toutes les versions →</a>
-</div>
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<ul id="nvList" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-<li style="color: #8e94a1; font-size: 13.5px">Les nouveautés de la dernière version s'affichent ici.</li>
-</ul>
-<div id="nvOld" hidden style="border-top: 1px solid #3b3f48; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"></div>
-</div>
-</div>
-</section>
-<script>
-/* Nouveautés : lues sur GitHub (dernières releases de lightingbird21/lightingbird). Rien à retoucher ici : il suffit de publier une release avec quelques lignes de notes. */
-(function(){
-  var REPO='lightingbird21/lightingbird';
-  function el(t,css,txt){ var e=document.createElement(t); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; }
-  function clean(x){ return String(x||'').replace(/\*\*|__|`/g,'').replace(/^#+\s*/,'').trim(); }
-  function dateFr(d){ try{ return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }catch(_){ return ''; } }
-  function nameOf(r){ var n=clean(r.name||r.tag_name||''); return /^v?\d/i.test(n)?n.replace(/^v/i,'V'):n; }
-  fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=4',{headers:{'Accept':'application/vnd.github+json'}})
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(all){
-      all=(all||[]).filter(function(r){ return !r.draft; }); if(!all.length) return;
-      var last=all[0], nm=nameOf(last);
-      document.getElementById('nvTitle').textContent='Version '+nm.replace(/^V/,'');
-      document.getElementById('nvDate').textContent='Publiée le '+dateFr(last.published_at||last.created_at);
-      [].forEach.call(document.querySelectorAll('.lbVer'),function(s){ s.textContent='Bêta '+nm.replace(/^V/,''); });
-      var lines=String(last.body||'').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^#/.test(l); })
-        .map(function(l){ return clean(l.replace(/^[-*•]\s*/,'')); }).filter(Boolean).slice(0,10);
-      var ul=document.getElementById('nvList'); ul.textContent='';
-      if(!lines.length) lines=['Corrections et améliorations.'];
-      lines.forEach(function(l){
-        var li=el('li','display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #d6d9e0');
-        li.appendChild(el('span','flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: #f5b342'));
-        li.appendChild(el('span','',l)); ul.appendChild(li);
-      });
-      var old=all.slice(1,4); if(!old.length) return;
-      var box=document.getElementById('nvOld'); box.hidden=false;
-      box.appendChild(el('p','margin: 0 0 2px; font-family: JetBrains Mono, monospace; font-size: 11px; letter-spacing: 1.5px; color: #8e94a1','VERSIONS PRÉCÉDENTES'));
-      old.forEach(function(r){
-        var a=el('a','font-size: 13px; color: #b9bdc7'); a.href=r.html_url; a.textContent=nameOf(r)+' · '+dateFr(r.published_at||r.created_at); box.appendChild(a);
-      });
-    })
-    .catch(function(){
-      var ul=document.getElementById('nvList'); ul.textContent='';
-      var li=el('li','font-size: 13.5px; color: #8e94a1'); li.appendChild(document.createTextNode('Les nouveautés de chaque version sont sur ')); var a=el('a','', 'GitHub'); a.href='https://github.com/lightingbird21/lightingbird/releases'; li.appendChild(a); li.appendChild(document.createTextNode('.')); ul.appendChild(li);
-    });
-})();
-</script>
 
 <section id="installer" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
 <div style="border: 1px solid #3b3f48; border-radius: 18px; background: #25282e; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 56px">
