@@ -75,6 +75,8 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(all){
       all=(all||[]).filter(function(r){ return !r.draft; }); if(!all.length) return;
+      /* la plus récemment PUBLIÉE d'abord (GitHub trie par date du commit : deux releases sur le même commit sortaient dans le désordre) */
+      all.sort(function(a,b){ return String(b.published_at||b.created_at||'').localeCompare(String(a.published_at||a.created_at||'')); });
       var last=all[0], nm=nameOf(last);
       document.getElementById('nvTitle').textContent='Version '+nm.replace(/^V/,'');
       document.getElementById('nvDate').textContent='Publiée le '+dateFr(last.published_at||last.created_at);
