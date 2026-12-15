@@ -83,7 +83,7 @@ a{color:#f5b342;text-decoration:none}a:hover{color:#ffd27a}
       var pill=document.getElementById('nvPill'); if(pill) pill.textContent='Nouveau : version '+nm.replace(/^V/,'')+' ↓';
       [].forEach.call(document.querySelectorAll('.lbVer'),function(s){ s.textContent='Bêta '+nm.replace(/^V/,''); });
       var lines=String(last.body||'').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^#/.test(l); })
-        .map(function(l){ return clean(l.replace(/^[-*•]\s*/,'')); }).filter(Boolean).slice(0,10);
+        .map(function(l){ return clean(l.replace(/^[-*•]\s*/,'')); }).filter(Boolean).slice(0,60);
       var ul=document.getElementById('nvList'); ul.textContent='';
       if(!lines.length) lines=['Corrections et améliorations.'];
       lines.forEach(function(l){
